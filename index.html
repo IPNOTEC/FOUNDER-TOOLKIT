@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Founder Toolkit | Venture Builder Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --sf-bg: #000000;
+            --sf-card: #111111;
+            --sf-text: #ffffff;
+            --sf-accent: #00ffea;
+            --sf-violet: #c724ff;
+            --sf-indigo: #6a00ff;
+            --sf-blue: #006eff;
+            --sf-green: #00ff88;
+            --sf-yellow: #ffe600;
+            --sf-orange: #ff6a00;
+            --sf-red: #ff0033;
+            --sf-white: #ffffff;
+            --sf-glow: 0 0 15px currentColor;
+            
+            --tribe-violet: #8F00FF;
+            --tribe-indigo: #4B0082;
+            --tribe-blue: #0077B6;
+            --tribe-green: #45DE10;
+            --tribe-yellow: #FFFF00;
+            --tribe-orange: #FF8C00;
+            --tribe-red: #FF0000;
+            --tribe-grey: #777777;
+            
+            --neon-glow: 0 0 20px currentColor;
+            --transition: all 0.3s ease;
+            
+            --font-main: 'Space Mono', monospace;
+            --font-futuristic: 'Orbitron', sans-serif;
+            
+            --current-color: #00B0F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: var(--sf-bg);
+            color: var(--sf-text);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:  
+                linear-gradient(rgba(143, 0, 240, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 176, 240, 0.07) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -3;
+        }
+        
+        .glow-line {
+            position: fixed;
+            height: 2px;
+            width: 100%;
+            background: var(--sf-accent);
+            filter: blur(20px);
+            animation: scan 10s infinite linear alternate;
+            z-index: -2;
+            opacity: 0.5;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 99%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--sf-violet), var(--sf-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--sf-glow);
+            letter-spacing: 2px;
+            font-family: var(--font-futuristic);
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--sf-white);
+            text-shadow: 0 0 15px var(--sf-violet), 0 0 30px var(--sf-blue);
+            letter-spacing: 4px;
+            font-family: var(--font-futuristic);
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #ccc;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .terminal-box {
+            background: var(--sf-card);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--sf-accent);
+            box-shadow: 0 0 30px rgba(0, 255, 234, 0.2), inset 0 0 15px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .terminal-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 255, 234, 0.3), inset 0 0 15px rgba(0,0,0,0.5);
+        }
+        
+        .terminal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--sf-accent);
+            text-shadow: var(--sf-glow);
+            font-family: var(--font-futuristic);
+            letter-spacing: 1px;
+        }
+        
+        .terminal-description {
+            color: #ccc;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .input-label {
+            color: var(--sf-white);
+            display: block;
+            margin-bottom: 0.7rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-futuristic);
+        }
+        
+        input, select, textarea {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--sf-white);
+            border: 1px solid var(--sf-accent);
+            padding: 1rem;
+            border-radius: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--sf-white);
+            box-shadow: 0 0 15px var(--sf-accent);
+        }
+        
+        .action-button {
+            background: var(--sf-accent);
+            color: var(--sf-bg);
+            font-weight: bold;
+            padding: 1.1rem;
+            border: none;
+            margin-top: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--sf-accent);
+            font-family: var(--font-futuristic);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px var(--sf-accent);
+        }
+        
+        .help-button {
+            position: absolute;
+            right: 10px;
+            top: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--sf-white);
+            border: 1px solid var(--sf-accent);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .help-button:hover {
+            background: rgba(199, 36, 255, 0.2);
+            border-color: var(--sf-violet);
+        }
+        
+        .help-text {
+            display: none;
+            position: absolute;
+            top: 85px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--sf-accent);
+            border-radius: 8px;
+            padding: 15px;
+            z-index: 10;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .help-text.active {
+            display: block;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--sf-white);
+            border: 1px solid var(--sf-accent);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-futuristic);
+        }
+        
+        .tab-button.active {
+            background: var(--sf-accent);
+            color: var(--sf-bg);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .output {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            border: 1px solid var(--sf-accent);
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: var(--sf-white);
+            display: none;
+            box-shadow: inset 0 0 10px var(--sf-accent);
+            word-break: break-all;
+        }
+        
+        .output.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .hero-title { font-size: 2.5rem; }
+            .terminal-box { padding: 1.5rem; }
+            .terminal-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    <div class="glow-line" style="animation-duration: 12s;"></div>
+    <div class="glow-line" style="animation-delay: -5s; animation-direction: alternate-reverse;"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">STARTUP FOUNDER TOOLKIT</div>
+        </header>
+        
+        <section class="hero-section">
+            <h1 class="hero-title">VENTURE BUILDER TERMINAL</h1>
+            <p class="hero-subtitle">The future isn't something you wait for; it's something you build. Forge your startup identity, analyze your market, and claim your place in the new economy.</p>
+        </section>
+        
+        <section id="founder-details">
+            <div class="terminal-box">
+                <h2 class="terminal-title">Step 1: Founder & Venture Details</h2>
+                <div class="terminal-description">[Your startup identity is the foundation of your venture. Provide basic information to begin the analysis.]</div>
+                
+                <div class="input-group">
+                    <label for="founder-name" class="input-label">Founder Name:</label>
+                    <input type="text" id="founder-name" placeholder="Enter your full name" />
+                </div>
+                
+                <div class="input-group">
+                    <label for="company-name" class="input-label">Company Name:</label>
+                    <input type="text" id="company-name" placeholder="Enter your company name" />
+                </div>
+                
+                <button class="action-button" onclick="saveFounderDetails()">Save & Continue</button>
+                
+                <div class="output" id="founderOutput">
+                    <div>> Analyzing Founder Identity... DONE</div>
+                    <div>> Founder: <span id="finalFounderName" class="highlight"></span></div>
+                    <div>> Company: <span id="finalCompanyName" class="highlight"></span></div>
+                    <div>> Venture Code Generated: <span id="ventureCode" class="highlight"></span></div>
+                    <br>
+                    <div class="highlight">> Identity Confirmed. Proceed to Venture Analysis.</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="venture-analysis" class="hidden">
+            <div class="terminal-box">
+                <h2 class="terminal-title">Step 2: Venture Analysis Terminal</h2>
+                <div class="terminal-description">[Analyze your venture across multiple dimensions to identify strengths, weaknesses, and opportunities.]</div>
+                
+                <div class="tab-buttons">
+                    <button class="tab-button active" data-tab="financial-metrics">Financial Metrics</button>
+                    <button class="tab-button" data-tab="fundraising">Fundraising</button>
+                    <button class="tab-button" data-tab="governance">Governance</button>
+                    <button class="tab-button" data-tab="investors-valuation">Investors & Valuation</button>
+                    <button class="tab-button" data-tab="megatrends">Megatrends</button>
+                </div>
+                
+                <!-- Financial Metrics Tab -->
+                <div id="financial-metrics" class="tab-content active">
+                    <div class="input-group">
+                        <label for="revenue-model" class="input-label">Revenue Model:</label>
+                        <textarea id="revenue-model" placeholder="Describe your revenue model (e.g., subscription, transaction fees, licensing)"></textarea>
+                        <button class="help-button" onmousedown="showHelp('revenue-model-help')" onmouseup="hideHelp('revenue-model-help')">?</button>
+                        <div class="help-text" id="revenue-model-help">
+                            Describe how your business generates revenue. Examples: Subscription-based (SaaS), Transaction fees (marketplaces), Licensing, Advertising, etc.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="cost-structure" class="input-label">Cost Structure:</label>
+                        <textarea id="cost-structure" placeholder="Describe your main costs (e.g., salaries, marketing, infrastructure)"></textarea>
+                        <button class="help-button" onmousedown="showHelp('cost-structure-help')" onmouseup="hideHelp('cost-structure-help')">?</button>
+                        <div class="help-text" id="cost-structure-help">
+                            List your main operational costs. Include fixed costs (rent, salaries) and variable costs (marketing, production, customer acquisition).
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="key-metrics" class="input-label">Key Metrics:</label>
+                        <textarea id="key-metrics" placeholder="List your key performance indicators (e.g., CAC, LTV, Churn Rate)"></textarea>
+                        <button class="help-button" onmousedown="showHelp('key-metrics-help')" onmouseup="hideHelp('key-metrics-help')">?</button>
+                        <div class="help-text" id="key-metrics-help">
+                            Identify the most important metrics for your business. Examples: Customer Acquisition Cost (CAC), Lifetime Value (LTV), Monthly Recurring Revenue (MRR), Churn Rate, etc.
+                        </div>
+                    </div>
+                    
+                    <button class="action-button" onclick="analyzeFinancialMetrics()">Analyze Financial Metrics</button>
+                    
+                    <div class="output" id="financialMetricsOutput">
+                        <!-- Analysis results will appear here -->
+                    </div>
+                </div>
+                
+                <!-- Fundraising Tab -->
+                <div id="fundraising" class="tab-content">
+                    <div class="input-group">
+                        <label for="funding-stage" class="input-label">Current Funding Stage:</label>
+                        <select id="funding-stage">
+                            <option value="">Select Stage</option>
+                            <option value="pre-seed">Pre-Seed (Idea/MVP)</option>
+                            <option value="seed">Seed (Early Product/Market Fit)</option>
+                            <option value="series-a">Series A (Scaling Operations)</option>
+                            <option value="series-b">Series B (Revenue Growth)</option>
+                            <option value="series-c">Series C+ (Expansion)</option>
+                        </select>
+                        <button class="help-button" onmousedown="showHelp('funding-stage-help')" onmouseup="hideHelp('funding-stage-help')">?</button>
+                        <div class="help-text" id="funding-stage-help">
+                            Select your current funding stage based on your company's development and traction.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="funding-amount" class="input-label">Target Funding Amount:</label>
+                        <input type="text" id="funding-amount" placeholder="e.g., $500,000" />
+                        <button class="help-button" onmousedown="showHelp('funding-amount-help')" onmouseup="hideHelp('funding-amount-help')">?</button>
+                        <div class="help-text" id="funding-amount-help">
+                            Specify how much capital you're looking to raise in your next funding round.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="funding-purpose" class="input-label">Funding Purpose:</label>
+                        <textarea id="funding-purpose" placeholder="Describe how you will use the funds (e.g., hiring, marketing, product development)"></textarea>
+                        <button class="help-button" onmousedown="showHelp('funding-purpose-help')" onmouseup="hideHelp('funding-purpose-help')">?</button>
+                        <div class="help-text" id="funding-purpose-help">
+                            Explain how you plan to use the funds. Be specific about allocation across different areas like team expansion, marketing, product development, etc.
+                        </div>
+                    </div>
+                    
+                    <button class="action-button" onclick="analyzeFundraising()">Analyze Fundraising Strategy</button>
+                    
+                    <div class="output" id="fundraisingOutput">
+                        <!-- Analysis results will appear here -->
+                    </div>
+                </div>
+                
+                <!-- Governance Tab -->
+                <div id="governance" class="tab-content">
+                    <div class="input-group">
+                        <label for="legal-structure" class="input-label">Legal Structure:</label>
+                        <select id="legal-structure">
+                            <option value="">Select Structure</option>
+                            <option value="llc">LLC (Limited Liability Company)</option>
+                            <option value="c-corp">C-Corporation</option>
+                            <option value="s-corp">S-Corporation</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="sole-proprietorship">Sole Proprietorship</option>
+                        </select>
+                        <button class="help-button" onmousedown="showHelp('legal-structure-help')" onmouseup="hideHelp('legal-structure-help')">?</button>
+                        <div class="help-text" id="legal-structure-help">
+                            Select your company's legal structure. This affects taxation, liability, and ownership.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="team-structure" class="input-label">Team Structure:</label>
+                        <textarea id="team-structure" placeholder="Describe your team structure and key roles"></textarea>
+                        <button class="help-button" onmousedown="showHelp('team-structure-help')" onmouseup="hideHelp('team-structure-help')">?</button>
+                        <div class="help-text" id="team-structure-help">
+                            Describe your current team structure, key roles, and any gaps you need to fill.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="compliance-requirements" class="input-label">Compliance Requirements:</label>
+                        <textarea id="compliance-requirements" placeholder="List any industry-specific regulations or compliance requirements"></textarea>
+                        <button class="help-button" onmousedown="showHelp('compliance-help')" onmouseup="hideHelp('compliance-help')">?</button>
+                        <div class="help-text" id="compliance-help">
+                            List any regulatory requirements specific to your industry (e.g., data privacy, financial regulations, healthcare compliance).
+                        </div>
+                    </div>
+                    
+                    <button class="action-button" onclick="analyzeGovernance()">Analyze Governance Structure</button>
+                    
+                    <div class="output" id="governanceOutput">
+                        <!-- Analysis results will appear here -->
+                    </div>
+                </div>
+                
+                <!-- Investors & Valuation Tab -->
+                <div id="investors-valuation" class="tab-content">
+                    <div class="input-group">
+                        <label for="target-investors" class="input-label">Target Investor Types:</label>
+                        <textarea id="target-investors" placeholder="Describe your ideal investors (e.g., angel investors, VCs, strategic partners)"></textarea>
+                        <button class="help-button" onmousedown="showHelp('investors-help')" onmouseup="hideHelp('investors-help')">?</button>
+                        <div class="help-text" id="investors-help">
+                            Describe the types of investors you're targeting. Examples: Angel investors, Seed-stage VCs, Growth-stage VCs, Corporate VCs, Strategic partners.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="valuation-method" class="input-label">Valuation Method:</label>
+                        <select id="valuation-method">
+                            <option value="">Select Method</option>
+                            <option value="revenue-multiples">Revenue Multiples</option>
+                            <option value="comparable-companies">Comparable Companies</option>
+                            <option value="discounted-cash-flow">Discounted Cash Flow</option>
+                            <option value="scorecard">Scorecard Method</option>
+                            <option value="berkus">Berkus Method</option>
+                        </select>
+                        <button class="help-button" onmousedown="showHelp('valuation-help')" onmouseup="hideHelp('valuation-help')">?</button>
+                        <div class="help-text" id="valuation-help">
+                            Select the valuation method most appropriate for your stage and industry.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="revenue-traction" class="input-label">Revenue/Traction:</label>
+                        <textarea id="revenue-traction" placeholder="Describe your current revenue, growth rate, and key traction metrics"></textarea>
+                        <button class="help-button" onmousedown="showHelp('traction-help')" onmouseup="hideHelp('traction-help')">?</button>
+                        <div class="help-text" id="traction-help">
+                            Describe your current revenue, growth rate, and key traction metrics that support your valuation.
+                        </div>
+                    </div>
+                    
+                    <button class="action-button" onclick="analyzeInvestorsValuation()">Analyze Investor Strategy</button>
+                    
+                    <div class="output" id="investorsValuationOutput">
+                        <!-- Analysis results will appear here -->
+                    </div>
+                </div>
+                
+                <!-- Megatrends Tab -->
+                <div id="megatrends" class="tab-content">
+                    <div class="input-group">
+                        <label for="industry-trends" class="input-label">Industry Trends:</label>
+                        <textarea id="industry-trends" placeholder="Describe key trends affecting your industry"></textarea>
+                        <button class="help-button" onmousedown="showHelp('industry-trends-help')" onmouseup="hideHelp('industry-trends-help')">?</button>
+                        <div class="help-text" id="industry-trends-help">
+                            Describe the major trends shaping your industry. Examples: Digital transformation, sustainability, remote work, AI adoption, etc.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="market-disruption" class="input-label">Market Disruption Potential:</label>
+                        <textarea id="market-disruption" placeholder="Describe how your solution disrupts the market"></textarea>
+                        <button class="help-button" onmousedown="showHelp('disruption-help')" onmouseup="hideHelp('disruption-help')">?</button>
+                        <div class="help-text" id="disruption-help">
+                            Explain how your solution disrupts existing markets or creates new ones. Focus on your unique value proposition.
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="competitive-landscape" class="input-label">Competitive Landscape:</label>
+                        <textarea id="competitive-landscape" placeholder="Describe your main competitors and your competitive advantage"></textarea>
+                        <button class="help-button" onmousedown="showHelp('competitive-help')" onmouseup="hideHelp('competitive-help')">?</button>
+                        <div class="help-text" id="competitive-help">
+                            Describe your main competitors and how your solution is different or better. Focus on your sustainable competitive advantage.
+                        </div>
+                    </div>
+                    
+                    <button class="action-button" onclick="analyzeMegatrends()">Analyze Market Position</button>
+                    
+                    <div class="output" id="megatrendsOutput">
+                        <!-- Analysis results will appear here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ai-analysis" class="hidden">
+            <div class="terminal-box">
+                <h2 class="terminal-title">Step 3: AI-Powered Venture Analysis</h2>
+                <div class="terminal-description">[Get comprehensive AI analysis of your venture based on all provided information.]</div>
+                
+                <button class="action-button" onclick="generateAIAnalysis()">Generate AI Analysis</button>
+                
+                <div class="output" id="aiAnalysisOutput">
+                    <!-- AI Analysis results will appear here -->
+                </div>
+                
+                <button class="action-button" id="downloadPdfBtn" onclick="downloadPDF()" style="display: none; background: var(--sf-green);">Download PDF Report</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Global state
+        let founderData = {};
+        let ventureData = {};
+        
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    
+                    // Update active tab button
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Show active tab content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        });
+        
+        // Help functionality
+        function showHelp(helpId) {
+            document.getElementById(helpId).classList.add('active');
+        }
+        
+        function hideHelp(helpId) {
+            document.getElementById(helpId).classList.remove('active');
+        }
+        
+        // Founder details
+        function saveFounderDetails() {
+            const founderName = document.getElementById('founder-name').value.trim();
+            const companyName = document.getElementById('company-name').value.trim();
+            
+            if (!founderName || !companyName) {
+                alert("Please enter both your name and company name.");
+                return;
+            }
+            
+            founderData = {
+                name: founderName,
+                company: companyName,
+                ventureCode: generateVentureCode()
+            };
+            
+            // Display results
+            const founderOutput = document.getElementById('founderOutput');
+            document.getElementById('finalFounderName').textContent = founderData.name;
+            document.getElementById('finalCompanyName').textContent = founderData.company;
+            document.getElementById('ventureCode').textContent = founderData.ventureCode;
+            founderOutput.classList.add('active');
+            
+            // Show next section
+            document.getElementById('venture-analysis').classList.remove('hidden');
+            
+            // Scroll to next section
+            document.getElementById('venture-analysis').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function generateVentureCode() {
+            const timestamp = Date.now().toString();
+            const randomNum = Math.floor(Math.random() * 10000);
+            return `VC-${timestamp.slice(-6)}-${randomNum}`;
+        }
+        
+        // Financial Metrics Analysis
+        function analyzeFinancialMetrics() {
+            const revenueModel = document.getElementById('revenue-model').value;
+            const costStructure = document.getElementById('cost-structure').value;
+            const keyMetrics = document.getElementById('key-metrics').value;
+            
+            if (!revenueModel || !costStructure || !keyMetrics) {
+                alert("Please complete all fields in the Financial Metrics section.");
+                return;
+            }
+            
+            ventureData.financialMetrics = {
+                revenueModel,
+                costStructure,
+                keyMetrics
+            };
+            
+            const output = document.getElementById('financialMetricsOutput');
+            output.innerHTML = `
+                <div>> Analyzing Financial Model... DONE</div>
+                <div>> Revenue Model: ${revenueModel}</div>
+                <div>> Cost Structure: ${costStructure}</div>
+                <div>> Key Metrics: ${keyMetrics}</div>
+                <br>
+                <div class="highlight">> Financial Analysis Complete. Consider optimizing your unit economics and monitoring key metrics closely.</div>
+            `;
+            output.classList.add('active');
+            
+            // Show AI analysis section if all sections are complete
+            checkAllSectionsComplete();
+        }
+        
+        // Fundraising Analysis
+        function analyzeFundraising() {
+            const fundingStage = document.getElementById('funding-stage').value;
+            const fundingAmount = document.getElementById('funding-amount').value;
+            const fundingPurpose = document.getElementById('funding-purpose').value;
+            
+            if (!fundingStage || !fundingAmount || !fundingPurpose) {
+                alert("Please complete all fields in the Fundraising section.");
+                return;
+            }
+            
+            ventureData.fundraising = {
+                fundingStage,
+                fundingAmount,
+                fundingPurpose
+            };
+            
+            const output = document.getElementById('fundraisingOutput');
+            output.innerHTML = `
+                <div>> Analyzing Fundraising Strategy... DONE</div>
+                <div>> Funding Stage: ${fundingStage}</div>
+                <div>> Target Amount: ${fundingAmount}</div>
+                <div>> Funding Purpose: ${fundingPurpose}</div>
+                <br>
+                <div class="highlight">> Fundraising Analysis Complete. Consider aligning your ask with market standards for your stage.</div>
+            `;
+            output.classList.add('active');
+            
+            checkAllSectionsComplete();
+        }
+        
+        // Governance Analysis
+        function analyzeGovernance() {
+            const legalStructure = document.getElementById('legal-structure').value;
+            const teamStructure = document.getElementById('team-structure').value;
+            const complianceRequirements = document.getElementById('compliance-requirements').value;
+            
+            if (!legalStructure || !teamStructure || !complianceRequirements) {
+                alert("Please complete all fields in the Governance section.");
+                return;
+            }
+            
+            ventureData.governance = {
+                legalStructure,
+                teamStructure,
+                complianceRequirements
+            };
+            
+            const output = document.getElementById('governanceOutput');
+            output.innerHTML = `
+                <div>> Analyzing Governance Structure... DONE</div>
+                <div>> Legal Structure: ${legalStructure}</div>
+                <div>> Team Structure: ${teamStructure}</div>
+                <div>> Compliance: ${complianceRequirements}</div>
+                <br>
+                <div class="highlight">> Governance Analysis Complete. Ensure proper documentation and compliance frameworks are in place.</div>
+            `;
+            output.classList.add('active');
+            
+            checkAllSectionsComplete();
+        }
+        
+        // Investors & Valuation Analysis
+        function analyzeInvestorsValuation() {
+            const targetInvestors = document.getElementById('target-investors').value;
+            const valuationMethod = document.getElementById('valuation-method').value;
+            const revenueTraction = document.getElementById('revenue-traction').value;
+            
+            if (!targetInvestors || !valuationMethod || !revenueTraction) {
+                alert("Please complete all fields in the Investors & Valuation section.");
+                return;
+            }
+            
+            ventureData.investorsValuation = {
+                targetInvestors,
+                valuationMethod,
+                revenueTraction
+            };
+            
+            const output = document.getElementById('investorsValuationOutput');
+            output.innerHTML = `
+                <div>> Analyzing Investor Strategy... DONE</div>
+                <div>> Target Investors: ${targetInvestors}</div>
+                <div>> Valuation Method: ${valuationMethod}</div>
+                <div>> Revenue/Traction: ${revenueTraction}</div>
+                <br>
+                <div class="highlight">> Investor Strategy Analysis Complete. Consider building relationships with target investors early.</div>
+            `;
+            output.classList.add('active');
+            
+            checkAllSectionsComplete();
+        }
+        
+        // Megatrends Analysis
+        function analyzeMegatrends() {
+            const industryTrends = document.getElementById('industry-trends').value;
+            const marketDisruption = document.getElementById('market-disruption').value;
+            const competitiveLandscape = document.getElementById('competitive-landscape').value;
+            
+            if (!industryTrends || !marketDisruption || !competitiveLandscape) {
+                alert("Please complete all fields in the Megatrends section.");
+                return;
+            }
+            
+            ventureData.megatrends = {
+                industryTrends,
+                marketDisruption,
+                competitiveLandscape
+            };
+            
+            const output = document.getElementById('megatrendsOutput');
+            output.innerHTML = `
+                <div>> Analyzing Market Position... DONE</div>
+                <div>> Industry Trends: ${industryTrends}</div>
+                <div>> Disruption Potential: ${marketDisruption}</div>
+                <div>> Competitive Landscape: ${competitiveLandscape}</div>
+                <br>
+                <div class="highlight">> Market Analysis Complete. Position your venture to capitalize on emerging trends.</div>
+            `;
+            output.classList.add('active');
+            
+            checkAllSectionsComplete();
+        }
+        
+        // Check if all sections are complete
+        function checkAllSectionsComplete() {
+            const requiredSections = ['financialMetrics', 'fundraising', 'governance', 'investorsValuation', 'megatrends'];
+            const allComplete = requiredSections.every(section => ventureData[section]);
+            
+            if (allComplete) {
+                document.getElementById('ai-analysis').classList.remove('hidden');
+                document.getElementById('ai-analysis').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // AI Analysis
+        function generateAIAnalysis() {
+            const output = document.getElementById('aiAnalysisOutput');
+            output.innerHTML = `
+                <div>> Initializing AI Analysis Engine... DONE</div>
+                <div>> Processing Venture Data... DONE</div>
+                <div>> Generating Strategic Insights...</div>
+                <br>
+                <div class="loading-spinner" style="text-align: center; margin: 20px 0;">
+                    <div style="border: 4px solid rgba(255,255,255,0.3); border-top: 4px solid var(--sf-accent); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                    <p style="margin-top: 10px;">AI is analyzing your venture data...</p>
+                </div>
+            `;
+            output.classList.add('active');
+            
+            // Simulate AI processing time
+            setTimeout(() => {
+                // In a real implementation, this would call an AI API
+                const aiAnalysis = simulateAIAnalysis();
+                
+                output.innerHTML = `
+                    <div>> Initializing AI Analysis Engine... DONE</div>
+                    <div>> Processing Venture Data... DONE</div>
+                    <div>> Generating Strategic Insights... DONE</div>
+                    <br>
+                    <h3 style="color: var(--sf-accent); margin-bottom: 15px;">AI VENTURE ANALYSIS REPORT</h3>
+                    <div style="margin-bottom: 20px;">
+                        <strong>Founder:</strong> ${founderData.name}<br>
+                        <strong>Company:</strong> ${founderData.company}<br>
+                        <strong>Venture Code:</strong> ${founderData.ventureCode}
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: var(--sf-green); margin-bottom: 10px;">FINANCIAL METRICS ASSESSMENT</h4>
+                        <p>${aiAnalysis.financial}</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: var(--sf-blue); margin-bottom: 10px;">FUNDRAISING STRATEGY</h4>
+                        <p>${aiAnalysis.fundraising}</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: var(--sf-violet); margin-bottom: 10px;">GOVERNANCE RECOMMENDATIONS</h4>
+                        <p>${aiAnalysis.governance}</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: var(--sf-yellow); margin-bottom: 10px;">INVESTOR & VALUATION INSIGHTS</h4>
+                        <p>${aiAnalysis.valuation}</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: var(--sf-orange); margin-bottom: 10px;">MARKET POSITIONING</h4>
+                        <p>${aiAnalysis.market}</p>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                        <h4 style="color: var(--sf-accent); margin-bottom: 10px;">STRATEGIC RECOMMENDATIONS</h4>
+                        <p>${aiAnalysis.recommendations}</p>
+                    </div>
+                `;
+                
+                // Show download button
+                document.getElementById('downloadPdfBtn').style.display = 'block';
+            }, 3000);
+        }
+        
+        // Simulate AI Analysis (in a real implementation, this would call an AI API)
+        function simulateAIAnalysis() {
+            return {
+                financial: "Based on your financial metrics, your revenue model appears viable. Focus on optimizing your unit economics and maintaining a healthy LTV to CAC ratio. Monitor your key metrics closely to identify trends and opportunities for improvement.",
+                fundraising: `Your ${ventureData.fundraising.fundingStage} funding strategy aligns with typical market expectations. Your target amount of ${ventureData.fundraising.fundingAmount} seems appropriate for your stated purpose. Consider preparing a detailed use of funds breakdown for investor discussions.`,
+                governance: `Your ${ventureData.governance.legalStructure} structure is suitable for your current stage. Ensure you have proper documentation in place, including founder agreements and intellectual property protection. Address compliance requirements proactively to avoid future issues.`,
+                valuation: `Your approach to valuation using the ${ventureData.investorsValuation.valuationMethod} method is reasonable. Focus on demonstrating traction and growth potential to justify your valuation to ${ventureData.investorsValuation.targetInvestors}. Consider benchmarking against comparable companies in your space.`,
+                market: `Your market positioning shows awareness of key ${ventureData.megatrends.industryTrends}. Your disruption potential appears strong based on ${ventureData.megatrends.marketDisruption}. In the competitive landscape you described, focus on clearly articulating your unique value proposition and sustainable competitive advantage.`,
+                recommendations: "1. Develop a detailed financial model with scenario planning. 2. Create a targeted investor outreach list based on your ideal investor profile. 3. Formalize your governance structure with clear roles and responsibilities. 4. Continuously monitor market trends and adjust your strategy accordingly. 5. Build relationships with potential investors well before you need funding."
+            };
+        }
+        
+        // PDF Download
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Add content to PDF
+            doc.setFontSize(20);
+            doc.setTextColor(0, 176, 240);
+            doc.text('VENTURE ANALYSIS REPORT', 20, 20);
+            
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Founder: ${founderData.name}`, 20, 40);
+            doc.text(`Company: ${founderData.company}`, 20, 50);
+            doc.text(`Venture Code: ${founderData.ventureCode}`, 20, 60);
+            doc.text(`Generated: ${new Date().toLocaleDateString()}`, 20, 70);
+            
+            // Add a simple summary (in a real implementation, this would include the full AI analysis)
+            doc.text('This report contains a comprehensive analysis of your venture based on', 20, 90);
+            doc.text('the information provided. For detailed strategic recommendations,', 20, 100);
+            doc.text('refer to the full analysis in the Venture Builder Terminal.', 20, 110);
+            
+            // Save the PDF
+            doc.save(`${founderData.company}_Venture_Analysis.pdf`);
+        }
+    </script>
+</body>
+</html>
